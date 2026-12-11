@@ -117,12 +117,52 @@ fn sol2(mut head: Option<Box<ListNode>>) -> Option<Box<ListNode>> {
     head
 }
 
+// pub struct ListNode {
+//   pub val: i32,
+//   pub next: Option<Box<ListNode>>
+// }
+
+
+fn sol3(mut head: Option<Box<ListNode>>) -> Option<Box<ListNode>> {
+
+   let mut current  = &raw mut head;
+   let mut sec_current = &raw mut head;
+
+   while let Some(node) = unsafe {(*current).as_mut()}  {
+       println!("node: {:?}", node);
+       println!("node: {:p}", node);
+    //    break;
+        // current = &raw mut node.next;
+
+    if let Some(node2) = node.next.as_mut() {
+        println!("node2: {:?}", node2);
+        println!("node2: {:p}", node2);
+        current = &raw mut node2.next;
+        //    break;
+        
+        if let Some(_) = node2.next {
+                //   break;
+                println!("sec_current: {:?}", sec_current);
+                println!("sec_current: {:p}", sec_current);
+                sec_current = &raw mut (*node).next;
+        }
+
+        } else{
+            break;
+        }
+   }
+
+
+    head
+}
+
 struct Solution;
 
 impl Solution {
     pub fn delete_middle(head: Option<Box<ListNode>>) -> Option<Box<ListNode>> {
         // sol1(head)
-        sol2(head)
+        // sol2(head)
+        sol3(head)
     }
 }
 
