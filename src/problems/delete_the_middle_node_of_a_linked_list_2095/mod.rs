@@ -131,25 +131,45 @@ fn sol3(mut head: Option<Box<ListNode>>) -> Option<Box<ListNode>> {
    while let Some(node) = unsafe {(*current).as_mut()}  {
        println!("node: {:?}", node);
        println!("node: {:p}", node);
-    //    break;
-        // current = &raw mut node.next;
 
-    if let Some(node2) = node.next.as_mut() {
-        println!("node2: {:?}", node2);
-        println!("node2: {:p}", node2);
-        current = &raw mut node2.next;
-        //    break;
+    
+       if let Some(node2) = (*node).next.as_mut() {
+        let node3 = &raw mut (*node2).next;
+        current = node3;
+
+        if let Some(sec_node) = unsafe {(*sec_current).as_mut()}  {
+             let sec_node2 = &raw mut (*sec_node).next;
+        sec_current = sec_node2;
+
+        }
+    } else { 
+        break;
+    }
+    
+    // let node2 = &raw mut (*node).next;
+    // println!("node2: {:?}", node2);
+    // println!("node2: {:p}", node2);
+    // current = node2;
+
+    // break;
+
+    // if let val = (*node).next {
+    //     // println!("node2: {:?}", node2);
+    //     // println!("node2: {:p}", node2);
+    //     current = &raw mut val;
+    //     //    break;
         
-        if let Some(_) = node2.next {
-                //   break;
-                println!("sec_current: {:?}", sec_current);
-                println!("sec_current: {:p}", sec_current);
-                sec_current = &raw mut (*node).next;
-        }
+    //     // if let Some(_) = node2.next {
+    //     //         //   break;
+    //     //         println!("sec_current: {:?}", sec_current);
+    //     //         println!("sec_current: {:p}", sec_current);
+    //     //         sec_current = &raw mut (*node).next;
+    //     // }
 
-        } else{
-            break;
-        }
+    //     } else{
+    //         // current = &raw mut None;
+    //         break;
+    //     }
    }
 
 
