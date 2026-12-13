@@ -148,9 +148,25 @@ fn sol3(mut head: Option<Box<ListNode>>) -> Option<Box<ListNode>> {
     
     }
 
+    println!("sec_current: {:?}", unsafe{&*sec_current});
+    println!("pre_sec_current: {:?}", unsafe{&*pre_sec_current});
+    
+    println!("=======================================");
+    
     let mut mid = ((unsafe{&mut *sec_current}).as_mut()).take()?;
+    
+    println!("mid: {:?}", unsafe{&*mid});
+    println!("sec_current: {:?}", unsafe{&*sec_current});
+    println!("pre_sec_current: {:?}", unsafe{&*pre_sec_current});
+    println!("=======================================");
+    
     ((unsafe{&mut *pre_sec_current}).as_mut())?.next = mid.next.take();
-   
+    
+    println!("mid: {:?}", unsafe{&*mid});
+    println!("pre_sec_current: {:?}", unsafe{&*pre_sec_current});
+    
+    println!("=======================================");
+    println!("head: {:?}", head);
     head
 }
 
@@ -166,39 +182,40 @@ impl Solution {
 
 fn get_input() -> Option<Box<ListNode>> {
     let mut ln1 = ListNode::new(1);
-    let mut ln2 = ListNode::new(3);
-    let mut ln3 = ListNode::new(4);
-    let mut ln4 = ListNode::new(7);
-    let mut ln5 = ListNode::new(1);
-    let mut ln6 = ListNode::new(2);
-    let mut ln7 = ListNode::new(6);
+    // let mut ln2 = ListNode::new(3);
+    // let mut ln3 = ListNode::new(4);
+    // let mut ln4 = ListNode::new(7);
+    // let mut ln5 = ListNode::new(1);
+    // let mut ln6 = ListNode::new(2);
+    // let mut ln7 = ListNode::new(6);
     
-    ln6.next = Some(Box::new(ln7));
-    ln5.next = Some(Box::new(ln6));
-    ln4.next = Some(Box::new(ln5));
-    ln3.next = Some(Box::new(ln4));
-    ln2.next = Some(Box::new(ln3));
-    ln1.next = Some(Box::new(ln2));
+    // ln6.next = Some(Box::new(ln7));
+    // ln5.next = Some(Box::new(ln6));
+    // ln4.next = Some(Box::new(ln5));
+    // ln3.next = Some(Box::new(ln4));
+    // ln2.next = Some(Box::new(ln3));
+    // ln1.next = Some(Box::new(ln2));
 
     Some(Box::new(ln1))
 }
 
 
 fn get_output() -> Option<Box<ListNode>> {
-    let mut ln1 = ListNode::new(1);
-    let mut ln2 = ListNode::new(3);    
-    let mut ln3 = ListNode::new(4);
-    let mut ln4 = ListNode::new(1);
-    let mut ln5 = ListNode::new(2);
-    let mut ln6 = ListNode::new(6);
+    // let mut ln1 = ListNode::new(1);
+    // let mut ln2 = ListNode::new(3);    
+    // let mut ln3 = ListNode::new(4);
+    // let mut ln4 = ListNode::new(1);
+    // let mut ln5 = ListNode::new(2);
+    // let mut ln6 = ListNode::new(6);
     
-    ln5.next = Some(Box::new(ln6));
-    ln4.next = Some(Box::new(ln5));
-    ln3.next = Some(Box::new(ln4));
-    ln2.next = Some(Box::new(ln3));
-    ln1.next = Some(Box::new(ln2));
+    // ln5.next = Some(Box::new(ln6));
+    // ln4.next = Some(Box::new(ln5));
+    // ln3.next = Some(Box::new(ln4));
+    // ln2.next = Some(Box::new(ln3));
+    // ln1.next = Some(Box::new(ln2));
 
-    Some(Box::new(ln1))
+    // Some(Box::new(ln1))
+    None
 }
 
 #[cfg(test)]
