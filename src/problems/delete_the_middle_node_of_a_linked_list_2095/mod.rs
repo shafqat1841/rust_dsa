@@ -128,14 +128,6 @@ fn sol3(mut head: Option<Box<ListNode>>) -> Option<Box<ListNode>> {
    let mut current  = &raw mut head;
    let mut sec_current = &raw mut head;
    let mut pre_sec_current = &raw mut *sec_current;
-   
-   let mut test_current  = &raw mut head;
-   while let Some(test_node) = unsafe {(*test_current).as_mut()}  {
-           
-       println!("test_node: {:p}", test_node);
-       test_current = &raw mut (*test_node).next;
-
-   }
        
    while let Some(node) = unsafe {(*current).as_mut()}  {
         if let Some(node2) = (*node).next.as_mut() {
