@@ -140,7 +140,7 @@ fn sol3(mut head: Option<Box<ListNode>>) -> Option<Box<ListNode>> {
                 pre_sec_current = sec_current; 
                 sec_current = sec_node2;
 
-                }
+            }
         
         } else { 
             break;
@@ -149,7 +149,6 @@ fn sol3(mut head: Option<Box<ListNode>>) -> Option<Box<ListNode>> {
     }
 
     let mut mid = ((unsafe{&mut *sec_current}).as_mut()).take()?;
-    println!("mid: {:?}", unsafe{&*mid});
     ((unsafe{&mut *pre_sec_current}).as_mut())?.next = mid.next.take();
    
     head
