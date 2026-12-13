@@ -138,27 +138,27 @@ fn sol3(mut head: Option<Box<ListNode>>) -> Option<Box<ListNode>> {
    }
        
    while let Some(node) = unsafe {(*current).as_mut()}  {
-       if let Some(node2) = (*node).next.as_mut() {
+        if let Some(node2) = (*node).next.as_mut() {
 
-           let node3 = &raw mut (*node2).next;
-           current = node3;
+            let node3 = &raw mut (*node2).next;
+            current = node3;
 
-           if let Some(sec_node) = unsafe {(*sec_current).as_mut()}  {
-               let sec_node2 = &raw mut (*sec_node).next;
-               pre_sec_current = sec_current; 
-               sec_current = sec_node2;
+            if let Some(sec_node) = unsafe {(*sec_current).as_mut()}  {
+                let sec_node2 = &raw mut (*sec_node).next;
+                pre_sec_current = sec_current; 
+                sec_current = sec_node2;
 
-            }
-       
-    } else { 
-        break;
-    }
+                }
+        
+        } else { 
+            break;
+        }
     
-}
+    }
 
-let mut mid = ((unsafe{&mut *sec_current}).as_mut()).take()?;
-println!("mid: {:?}", unsafe{&*mid});
-((unsafe{&mut *pre_sec_current}).as_mut())?.next = mid.next.take();
+    let mut mid = ((unsafe{&mut *sec_current}).as_mut()).take()?;
+    println!("mid: {:?}", unsafe{&*mid});
+    ((unsafe{&mut *pre_sec_current}).as_mut())?.next = mid.next.take();
    
     head
 }
