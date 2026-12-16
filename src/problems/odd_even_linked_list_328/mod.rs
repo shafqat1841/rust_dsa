@@ -25,47 +25,46 @@ impl ListNode {
 //    Output: [1,3,5,2,4]
 
 fn sol1(mut head: Option<Box<ListNode>>) -> Option<Box<ListNode>> {
+
+    if let None = head {
+        return None;
+    }
+
+    let mut node = &raw mut head;
     
-    let mut new_head: Option<Box<ListNode>> = None;
-    let mut start: *mut Option<Box<ListNode>> = &raw mut new_head;
-    let mut end: *mut Option<Box<ListNode>> = &raw mut new_head;
-    let mut index = 1;
-    
-    while let Some(v) = head  {
+    let mut last: *mut Option<Box<ListNode>> = &raw mut head;
 
-        let node = v;
-        let mut next = node.next;
-        
-        if index == 1 {
-            
-            new_head = Some(node);
-            start = &raw mut new_head;
-            end = &raw mut new_head;
-            head = next;
-            
-        } else if index % 2 == 0 {
+    while let Some(v) = unsafe{&mut *node}.as_mut() {
+        node = &raw mut v.next;
 
-            if let Some(end_v) = unsafe{ &mut *end } {
-                end_v.next = Some(node);
-                end = &raw mut end_v.next;
-            } 
-            
-        } else {
-
-            if let Some(start_v) = unsafe{ *start } {
-                node.next = start_v.next.take();
-                start_v.next = Some(node);
-                start = &raw mut start_v.next;
-            }
-            
+        if let Some(_) = unsafe{&*node} {
+            last = node
         }
-        
-        // head = next;
-        index += 1;
+    }
+
+    println!("last: {:?}", unsafe{&*last});
+    
+    let mut node = &raw mut head;
+
+    while let Some(v) = unsafe{&mut *node}.as_mut() {
+        let mut node2 = &raw mut v.next;
+
+        if let Some(val) = unsafe{&mut *node2}.as_mut() {
+            v.next = val.next.take();
+
+            if let Some(last_v) = (unsafe{&mut *last}).as_mut() {
+                last_v.next =  (unsafe{&mut *node2}).take();
+            } 
+
+        }
+
+        node = &raw mut v.next;
 
     }
 
-    new_head
+
+    println!("head: {:?}", head);
+    head
 }
 
 struct Solution;
