@@ -20,8 +20,52 @@ impl ListNode {
   }
 }
 
-fn sol1(head: Option<Box<ListNode>>) -> Option<Box<ListNode>> {
-    None
+
+//    Input:  [1,2,3,4,5]
+//    Output: [1,3,5,2,4]
+
+fn sol1(mut head: Option<Box<ListNode>>) -> Option<Box<ListNode>> {
+    
+    let mut new_head: Option<Box<ListNode>> = None;
+    let mut start: *mut Option<Box<ListNode>> = &raw mut new_head;
+    let mut end: *mut Option<Box<ListNode>> = &raw mut new_head;
+    let mut index = 1;
+    
+    while let Some(v) = head  {
+
+        let node = v;
+        let mut next = node.next;
+        
+        if index == 1 {
+            
+            new_head = Some(node);
+            start = &raw mut new_head;
+            end = &raw mut new_head;
+            head = next;
+            
+        } else if index % 2 == 0 {
+
+            if let Some(end_v) = unsafe{ &mut *end } {
+                end_v.next = Some(node);
+                end = &raw mut end_v.next;
+            } 
+            
+        } else {
+
+            if let Some(start_v) = unsafe{ *start } {
+                node.next = start_v.next.take();
+                start_v.next = Some(node);
+                start = &raw mut start_v.next;
+            }
+            
+        }
+        
+        // head = next;
+        index += 1;
+
+    }
+
+    new_head
 }
 
 struct Solution;
