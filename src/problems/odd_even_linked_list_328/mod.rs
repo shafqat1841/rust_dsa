@@ -43,26 +43,33 @@ fn sol1(mut head: Option<Box<ListNode>>) -> Option<Box<ListNode>> {
     }
 
     println!("last: {:?}", unsafe{&*last});
+    // println!("head: {:?}", head);
     
     let mut node = &raw mut head;
-
+    println!("node: {:?}", unsafe{&*node});
+    
     while let Some(v) = unsafe{&mut *node}.as_mut() {
-        let mut node2 = &raw mut v.next;
-
-        if let Some(val) = unsafe{&mut *node2}.as_mut() {
-            v.next = val.next.take();
-
-            if let Some(last_v) = (unsafe{&mut *last}).as_mut() {
-                last_v.next =  (unsafe{&mut *node2}).take();
-            } 
-
-        }
-
+        let mut node2 = v.next.take();
+        println!("node2: {:?}", node2);
+        if let Some(last_v) = (unsafe{&mut *last}).as_mut() {
+            last_v.next =  node2;
+            last = &raw mut last_v.next;
+            
+        } 
+        
+         if let Some(last_v) = (unsafe{&mut *last}).as_mut() {
+             let mut node3 = last_v.next.take();
+             v.next = node3;
+           
+            
+        } 
+        
         node = &raw mut v.next;
-
+        
     }
-
-
+    
+    
+    println!("node: {:?}", unsafe{&*node});
     println!("head: {:?}", head);
     head
 }
