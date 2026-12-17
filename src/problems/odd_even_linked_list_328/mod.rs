@@ -47,6 +47,7 @@ fn sol1(mut head: Option<Box<ListNode>>) -> Option<Box<ListNode>> {
             match unsafe{&mut *last_pointer} {
                 None => {
                     last_items = node2;
+                    last_pointer = &raw mut last_items;
                 },
                 Some(last_items_val) => {
                     last_items_val.next = node2;
