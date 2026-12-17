@@ -31,46 +31,43 @@ fn sol1(mut head: Option<Box<ListNode>>) -> Option<Box<ListNode>> {
     }
 
     let mut node = &raw mut head;
-    
-    let mut last: *mut Option<Box<ListNode>> = &raw mut head;
 
-    while let Some(v) = unsafe{&mut *node}.as_mut() {
-        node = &raw mut v.next;
+    let mut last_items: Option<Box<ListNode>> = None;
+    let mut last_pointer: *mut Option<Box<ListNode>> = &raw mut last_items;
 
-        if let Some(_) = unsafe{&*node} {
-            last = node
-        }
-    }
-
-    println!("last: {:?}", unsafe{&*last});
-    // println!("head: {:?}", head);
-    
-    let mut node = &raw mut head;
-    println!("node: {:?}", unsafe{&*node});
+            
+    let mut head_last = &raw mut head;
     
     while let Some(v) = unsafe{&mut *node}.as_mut() {
         let mut node2 = v.next.take();
-        println!("node2: {:?}", node2);
-        if let Some(last_v) = (unsafe{&mut *last}).as_mut() {
-            last_v.next =  node2;
-            last = &raw mut last_v.next;
-            
-        } 
-        
-         if let Some(last_v) = (unsafe{&mut *last}).as_mut() {
-             let mut node3 = last_v.next.take();
-             v.next = node3;
-           
-            
-        } 
+        if let Some(node2_v) = node2.as_mut() {
+            let mut node3 = node2_v.next.take();
+            v.next = node3;
+
+            match unsafe{&mut *last_pointer} {
+                None => {
+                    last_items = node2;
+                },
+                Some(last_items_val) => {
+                    last_items_val.next = node2;
+                    last_pointer = &raw mut last_items_val.next;
+                }
+            };
+
+        }
+
+        if let Some(_) = v.next {
+            head_last = &raw mut v.next;
+        }
         
         node = &raw mut v.next;
         
     }
     
-    
-    println!("node: {:?}", unsafe{&*node});
-    println!("head: {:?}", head);
+    if let Some(head_last) = unsafe{&mut *head_last} {
+        head_last.next = last_items;
+    }
+
     head
 }
 
