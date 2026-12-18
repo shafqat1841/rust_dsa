@@ -20,9 +20,39 @@ impl ListNode {
   }
 }
 
-
+// Input: head = [1,2,3,4,5]
+// Output: [5,4,3,2,1]
 fn sol1(mut head: Option<Box<ListNode>>) -> Option<Box<ListNode>> {
-    None
+    let mut dummy_node = ListNode::new(0);
+    let mut dummy_node_head = &mut dummy_node;
+    while let Some(mut curr) = head {
+        head = curr.next.take();
+        let next = dummy_node_head.next.take();
+        curr.next = next;
+        dummy_node_head.next = Some(curr);
+    }
+    dummy_node.next
+}
+// total time = n
+// total space = 1
+
+fn recussive(mut head: Option<Box<ListNode>>, dummy_node_head: &mut ListNode) {
+    if let Some(mut curr) = head {
+        head = curr.next.take();
+        let next = dummy_node_head.next.take();
+        curr.next = next;
+        dummy_node_head.next = Some(curr);
+        recussive(head, dummy_node_head);
+    };
+}
+
+// Input: head = [1,2,3,4,5]
+// Output: [5,4,3,2,1]
+fn sol2(mut head: Option<Box<ListNode>>) -> Option<Box<ListNode>> {
+    let mut dummy_node = ListNode::new(0);
+    let mut dummy_node_head = &mut dummy_node;
+    recussive(head, dummy_node_head);
+    dummy_node.next
 }
 // total time = n
 // total space = 1
@@ -32,7 +62,7 @@ struct Solution;
 
 impl Solution {
     pub fn reverse_list(head: Option<Box<ListNode>>) -> Option<Box<ListNode>> {
-        sol1(head)
+        sol2(head)
     }
 }
 
