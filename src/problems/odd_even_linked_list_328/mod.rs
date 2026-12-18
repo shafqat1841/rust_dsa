@@ -71,12 +71,40 @@ fn sol1(mut head: Option<Box<ListNode>>) -> Option<Box<ListNode>> {
 
     head
 }
+// total time = n
+// total space = 1
+
+fn sol2(mut head: Option<Box<ListNode>>) -> Option<Box<ListNode>> {
+    let mut odd_dummy = ListNode::new(0);
+    let mut even_dummy = ListNode::new(0);
+
+    let mut odd_tail = &mut odd_dummy;
+    let mut even_tail = &mut even_dummy;
+    let mut is_odd = true;
+
+    while let Some(mut curr) = head.take() {
+        head = curr.next.take();
+        if is_odd {
+            odd_tail.next = Some(curr);
+            odd_tail = odd_tail.next.as_mut().unwrap();
+        } else {
+            even_tail.next = Some(curr);
+            even_tail = even_tail.next.as_mut().unwrap();
+        }
+        is_odd = !is_odd;
+    }
+
+    odd_tail.next = even_dummy.next;
+    odd_dummy.next
+}
+// total time = n
+// total space = 1
 
 struct Solution;
 
 impl Solution {
     pub fn odd_even_list(head: Option<Box<ListNode>>) -> Option<Box<ListNode>> {
-        sol1(head)
+        sol2(head)
     }
 }
 
