@@ -43,4 +43,14 @@ mod dota2_senate_649;
 // Linked List
 mod delete_the_middle_node_of_a_linked_list_2095;
 mod odd_even_linked_list_328;
-mod reverse_linked_list_206;
+mod reverse_linked_list_206; // solved = yes, reviewed/analysis = no
+mod maximum_twin_sum_of_a_linked_list_2130; // solved = no, reviewed/analysis = no
+
+// Binary Tree - DFS
+mod maximum_depth_of_binary_tree_104; // solved = no, reviewed/analysis = no
+mod leaf_similar_trees_872; // solved = no, reviewed/analysis = no
+mod count_good_nodes_in_binary_tree_1448; // solved = no, reviewed/analysis = no
+mod path_sum_iii_437; // solved = no, reviewed/analysis = no
+mod longest_zigzag_path_in_a_binary_tree_1372; // solved = no, reviewed/analysis = no
+mod lowest_common_ancestor_of_a_binary_tree_236; // solved = no, reviewed/analysis = no
+
