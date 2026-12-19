@@ -42,9 +42,12 @@ fn recussive(mut head: Option<Box<ListNode>>, dummy_node_head: &mut ListNode) {
         let next = dummy_node_head.next.take();
         curr.next = next;
         dummy_node_head.next = Some(curr);
+        // time = 1, space = 1
         recussive(head, dummy_node_head);
     };
 }
+// total time = 1 * n = n
+// total space = 1
 
 // Input: head = [1,2,3,4,5]
 // Output: [5,4,3,2,1]
