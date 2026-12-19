@@ -62,6 +62,7 @@ struct Solution;
 
 impl Solution {
     pub fn reverse_list(head: Option<Box<ListNode>>) -> Option<Box<ListNode>> {
+        // sol1(head)
         sol2(head)
     }
 }
