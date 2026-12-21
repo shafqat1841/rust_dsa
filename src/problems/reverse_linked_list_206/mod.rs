@@ -74,6 +74,15 @@ fn sol3(mut head: Option<Box<ListNode>>) -> Option<Box<ListNode>> {
 // total space = 1
 
 // reverse_recursive
+// [1,2,3,4,5] | []
+// [2,3,4,5] | [1]
+// [3,4,5] | [2,1]
+// [4,5] | [3,2,1]
+// [5] | [4,3,2,1]
+// [] | [5,4,3,2,1]
+
+// Input: head = [1,2,3,4,5]
+// Output: [5,4,3,2,1]
 fn sol4(head: Option<Box<ListNode>>) -> Option<Box<ListNode>> {
     fn helper(
         curr: Option<Box<ListNode>>,
