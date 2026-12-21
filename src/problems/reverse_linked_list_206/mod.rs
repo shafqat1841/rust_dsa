@@ -36,14 +36,14 @@ fn sol1(mut head: Option<Box<ListNode>>) -> Option<Box<ListNode>> {
 // total time = n
 // total space = 1
 
-fn recussive(mut head: Option<Box<ListNode>>, dummy_node_head: &mut ListNode) {
+fn recursive(mut head: Option<Box<ListNode>>, dummy_node_head: &mut ListNode) {
     if let Some(mut curr) = head {
         head = curr.next.take();
         let next = dummy_node_head.next.take();
         curr.next = next;
         dummy_node_head.next = Some(curr);
         // time = 1, space = 1
-        recussive(head, dummy_node_head);
+        recursive(head, dummy_node_head);
     };
 }
 // total time = 1 * n = n
@@ -54,11 +54,44 @@ fn recussive(mut head: Option<Box<ListNode>>, dummy_node_head: &mut ListNode) {
 fn sol2(mut head: Option<Box<ListNode>>) -> Option<Box<ListNode>> {
     let mut dummy_node = ListNode::new(0);
     let mut dummy_node_head = &mut dummy_node;
-    recussive(head, dummy_node_head);
+    recursive(head, dummy_node_head);
     dummy_node.next
 }
 // total time = n
+// total space = n
+
+// reverse_iterative
+fn sol3(mut head: Option<Box<ListNode>>) -> Option<Box<ListNode>> {
+    let mut prev = None;
+    while let Some(mut curr) = head {
+        head = curr.next.take();
+        curr.next = prev;
+        prev = Some(curr);
+    }
+    prev
+}
+// total time = n
 // total space = 1
+
+// reverse_recursive
+fn sol4(head: Option<Box<ListNode>>) -> Option<Box<ListNode>> {
+    fn helper(
+        curr: Option<Box<ListNode>>,
+        prev: Option<Box<ListNode>>,
+    ) -> Option<Box<ListNode>> {
+        match curr {
+            None => prev,
+            Some(mut node) => {
+                let next = node.next.take();
+                node.next = prev;
+                helper(next, Some(node))
+            }
+        }
+    }
+    helper(head, None)
+}
+// total time = n
+// total space = n
 
 
 struct Solution;
@@ -66,7 +99,9 @@ struct Solution;
 impl Solution {
     pub fn reverse_list(head: Option<Box<ListNode>>) -> Option<Box<ListNode>> {
         // sol1(head)
-        sol2(head)
+        // sol2(head)
+        // sol3(head)
+        sol4(head)
     }
 }
 
