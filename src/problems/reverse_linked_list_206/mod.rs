@@ -119,7 +119,7 @@ fn sol5(head: Option<Box<ListNode>>) -> Option<Box<ListNode>> {
 
                 Some(rest) => {
                     let (new_head, tail_ptr) = reverse_post(Some(rest));
-                    let new_tail: *mut ListNode = &mut *node;
+                    let new_tail: *mut ListNode = &raw mut *node;
                     // SAFETY: `tail_ptr` points to the unique heap allocation
                     // currently at the end of `new_head`, and no other reference
                     // accesses it while we attach `node`.
