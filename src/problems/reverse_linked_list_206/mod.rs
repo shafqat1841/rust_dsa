@@ -116,6 +116,7 @@ fn sol5(head: Option<Box<ListNode>>) -> Option<Box<ListNode>> {
                     let tail_ptr: *mut ListNode = &raw mut node;
                     (Some(node), tail_ptr)
                 }
+                
                 Some(rest) => {
                     let (new_head, tail_ptr) = reverse_post(Some(rest));
                     let new_tail: *mut ListNode = &mut *node;
