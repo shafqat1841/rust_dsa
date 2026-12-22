@@ -102,6 +102,41 @@ fn sol4(head: Option<Box<ListNode>>) -> Option<Box<ListNode>> {
 // total time = n
 // total space = n
 
+fn sol5(head: Option<Box<ListNode>>) -> Option<Box<ListNode>> {
+
+    fn reverse_post(
+        head: Option<Box<ListNode>>,
+    ) -> (Option<Box<ListNode>>, *mut ListNode) {
+
+        match head {
+            None => (None, std::ptr::null_mut()),
+            Some(mut node) => match node.next.take() {
+
+                None => {
+                    let tail_ptr: *mut ListNode = &raw mut node;
+                    (Some(node), tail_ptr)
+                }
+                Some(rest) => {
+                    let (new_head, tail_ptr) = reverse_post(Some(rest));
+                    let new_tail: *mut ListNode = &mut *node;
+                    // SAFETY: `tail_ptr` points to the unique heap allocation
+                    // currently at the end of `new_head`, and no other reference
+                    // accesses it while we attach `node`.
+                    unsafe {
+                        (*tail_ptr).next = Some(node);
+                    }
+                    (new_head, new_tail)
+                }
+
+            },
+        }
+
+    }
+
+    reverse_post(head).0
+}
+
+
 
 struct Solution;
 
@@ -110,7 +145,8 @@ impl Solution {
         // sol1(head)
         // sol2(head)
         // sol3(head)
-        sol4(head)
+        // sol4(head)
+        sol5(head)
     }
 }
 
