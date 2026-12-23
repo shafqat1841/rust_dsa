@@ -136,6 +136,8 @@ fn sol5(head: Option<Box<ListNode>>) -> Option<Box<ListNode>> {
 
     reverse_post(head).0
 }
+// total time = n
+// total space = n
 
 
 
