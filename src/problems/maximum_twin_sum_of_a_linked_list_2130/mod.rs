@@ -20,13 +20,54 @@ impl ListNode {
   }
 }
 
-// Input: head = [5,4,2,1]
-// Output: 6
+// Input: head = [4,2,2,3]
+// Output: 7
+
+// n = 4
+// i = n-1-i
+// 0 = 3
+// 1 = 2
+// 2 = 1
+// 3 = 0
+
 fn sol1(mut head: Option<Box<ListNode>>) -> i32 {
-    0
+    let mut rest = head.next.take();
+    let mut first = head;
+    let mut last = None;
+
+    let mut max_sum = 0;
+
+    let mut node = &mut rest.as_mut();
+
+    while let Some(v1) = node {
+        match v1.next.as_mut() {
+            Some(v1_next) => {
+                node = &mut Some(v1_next);
+            },
+            None => {
+                last = Some(v1.take());
+
+                let sum = first.val + last.val;
+
+                
+                head = rest.take();
+                rest = head.next.take();
+                first = head;
+                last = None;
+                
+                if sum > max_sum {
+                    max_sum = sum;
+                }
+
+                node = &mut rest.as_mut();
+            }
+        }
+    };
+
+    max_sum
 }
-// total time = n
-// total space = 1
+// total time = 
+// total space = 
 
 
 struct Solution;
@@ -39,10 +80,10 @@ impl Solution {
 
 
 fn get_input() -> Option<Box<ListNode>> {
-    let mut ln1 = ListNode::new(5);
-    let mut ln2 = ListNode::new(4);
+    let mut ln1 = ListNode::new(3);
+    let mut ln2 = ListNode::new(2);
     let mut ln3 = ListNode::new(2);
-    let mut ln4 = ListNode::new(1);
+    let mut ln4 = ListNode::new(4);
     
     ln3.next = Some(Box::new(ln4));
     ln2.next = Some(Box::new(ln3));
@@ -52,7 +93,7 @@ fn get_input() -> Option<Box<ListNode>> {
 }
 
 fn get_output() -> i32 {
-    6
+    7
 }
 
 #[cfg(test)]
@@ -63,8 +104,8 @@ mod maximum_twin_sum_of_a_linked_list_2130_tests {
     #[test]
     fn main() {
 
-    // Input: head = [5,4,2,1]
-    // Output: 6
+// Input: head = [4,2,2,3]
+// Output: 7
         
         let input = get_input();        
         let output = get_output();        
